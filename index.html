@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Portofolio Putu Wirasa (Kenn), junior developer yang senang membangun pengalaman web yang sederhana dan bermakna.">
+  <title>Kenn — Junior Developer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --fg: #f3f2ef;
+      --muted: #858581;
+      --line: rgba(243, 242, 239, .14);
+      --soft: rgba(243, 242, 239, .055);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::after {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 1px solid var(--fg); outline-offset: 5px; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    .mono { font: 11px/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+
+    header {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; letter-spacing: -.06em; font-size: 21px; }
+    .brand span { color: var(--muted); }
+    .nav-links { display: flex; gap: 34px; color: #c7c6c2; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: white; }
+    .nav-note { color: var(--muted); }
+
+    .hero {
+      min-height: 760px;
+      height: min(920px, 100svh);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    #particles { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .66; }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: radial-gradient(ellipse at 67% 49%, transparent 0, rgba(8,8,8,.09) 36%, var(--bg) 83%);
+    }
+    .hero-content { position: relative; z-index: 1; width: 100%; padding-top: 50px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: #c9c8c3; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 930px;
+      margin: 30px 0 26px;
+      font-size: clamp(64px, 11.5vw, 150px);
+      line-height: .86;
+      letter-spacing: -.09em;
+      font-weight: 570;
+    }
+    h1 .second { display: block; color: #777773; }
+    .hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-top: 42px; }
+    .hero-copy { max-width: 450px; color: #aaa9a4; font-size: 16px; line-height: 1.7; }
+    .hero-copy strong { color: var(--fg); font-weight: 500; }
+    .scroll-cue { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); }
+    .scroll-cue i { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-style: normal; }
+
+    section { padding: 132px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 74px; }
+    .section-index { color: var(--muted); }
+    .section-title { margin: 0; font-size: clamp(38px, 6vw, 72px); line-height: .98; letter-spacing: -.075em; font-weight: 520; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; align-items: start; }
+    .about-aside { padding-top: 8px; color: var(--muted); }
+    .about-copy { max-width: 650px; }
+    .about-copy p { margin: 0 0 24px; color: #b7b6b1; font-size: clamp(19px, 2vw, 25px); line-height: 1.55; letter-spacing: -.025em; }
+    .about-copy p strong { color: var(--fg); font-weight: 500; }
+    .about-copy .small-copy { color: var(--muted); font-size: 15px; line-height: 1.8; letter-spacing: 0; }
+
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .principle { min-height: 235px; padding: 25px 28px 20px 0; border-right: 1px solid var(--line); }
+    .principle + .principle { padding-left: 28px; }
+    .principle:last-child { border-right: 0; }
+    .principle .num { color: var(--muted); }
+    .principle h3 { margin: 45px 0 12px; font-size: 21px; letter-spacing: -.045em; font-weight: 520; }
+    .principle p { max-width: 270px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .stack { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; }
+    .stack-intro { margin-top: 25px; max-width: 280px; color: var(--muted); line-height: 1.7; font-size: 14px; }
+    .stack-list { border-top: 1px solid var(--line); }
+    .stack-row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .stack-row .label { color: var(--muted); }
+    .stack-row .items { color: #d9d8d4; line-height: 1.65; }
+
+    .contact { padding: 145px 0 110px; border-bottom: 0; }
+    .contact-top { display: flex; justify-content: space-between; color: var(--muted); }
+    .contact h2 { max-width: 850px; margin: 70px 0 48px; font-size: clamp(55px, 10vw, 124px); line-height: .9; letter-spacing: -.09em; font-weight: 540; }
+    .contact h2 span { color: #777773; }
+    .contact-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .button { display: inline-flex; align-items: center; gap: 26px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 2px; font-size: 13px; transition: background .2s, color .2s, border-color .2s; }
+    .button:hover { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+    .button span { font-size: 17px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-inner a:hover { color: var(--fg); }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 40px, 1160px); }
+      .nav { height: 66px; }
+      .nav-links { gap: 17px; }
+      .nav-note { display: none; }
+      .hero { min-height: 700px; height: 92svh; }
+      .hero-content { padding-top: 30px; }
+      h1 { font-size: clamp(67px, 16vw, 108px); }
+      .hero-bottom { align-items: start; flex-direction: column; gap: 25px; margin-top: 33px; }
+      section { padding: 88px 0; }
+      .section-head { margin-bottom: 48px; }
+      .about-grid, .stack { grid-template-columns: 1fr; gap: 34px; }
+      .principles { grid-template-columns: 1fr; }
+      .principle, .principle + .principle { min-height: 0; padding: 22px 0 25px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .principle h3 { margin: 23px 0 8px; }
+      .stack-row { grid-template-columns: 105px 1fr; gap: 12px; }
+      .contact { padding: 95px 0 75px; }
+      .contact h2 { margin: 60px 0 35px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Kenn, kembali ke beranda">kenn<span>.</span></a>
+      <div class="nav-links mono">
+        <a href="#about">Tentang</a>
+        <a href="#approach">Pendekatan</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <span class="nav-note mono">Personal portfolio</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="hero-content wrap">
+        <div class="eyebrow mono">Putu Wirasa — Junior Developer</div>
+        <h1 id="hero-title">Building<br><span class="second">with intent.</span></h1>
+        <div class="hero-bottom">
+          <p class="hero-copy">Halo, saya <strong>Kenn</strong>. Developer pemula yang tertarik pada web yang terasa ringan, dipikirkan dengan baik, dan menyenangkan untuk digunakan.</p>
+          <a class="scroll-cue mono" href="#about"><i aria-hidden="true">↓</i> Scroll to explore</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Sedikit<br>tentang saya.</h2>
+          <span class="section-index mono">01 / About</span>
+        </div>
+        <div class="about-grid">
+          <div class="about-aside mono">PUTU WIRASA<br>AKA KENN</div>
+          <div class="about-copy">
+            <p>Saya sedang menapaki perjalanan sebagai <strong>junior developer</strong>—belajar memahami bukan cuma bagaimana sesuatu dibuat, tapi juga kenapa ia perlu dibuat.</p>
+            <p class="small-copy">Saya menikmati proses mengubah ide menjadi antarmuka yang jelas dan fungsional. Saat ini fokus saya adalah terus mengasah dasar pengembangan web, menulis kode yang rapi, dan belajar lewat proyek nyata.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Cara saya<br>mendekati web.</h2>
+          <span class="section-index mono">02 / Approach</span>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <span class="num mono">01 — Clarity</span>
+            <h3>Mulai dari yang jelas.</h3>
+            <p>Pengalaman yang baik terasa sederhana karena detailnya dipikirkan sejak awal.</p>
+          </article>
+          <article class="principle">
+            <span class="num mono">02 — Craft</span>
+            <h3>Rapi sampai detail.</h3>
+            <p>Struktur yang teratur membantu halaman tetap nyaman digunakan dan dirawat.</p>
+          </article>
+          <article class="principle">
+            <span class="num mono">03 — Growth</span>
+            <h3>Terus berkembang.</h3>
+            <p>Setiap tantangan adalah kesempatan untuk belajar cara yang lebih baik.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="stack-title">
+      <div class="wrap stack">
+        <div>
+          <span class="section-index mono">03 / Currently learning</span>
+          <h2 class="section-title" id="stack-title" style="margin-top:26px">Tools &<br>fondasi.</h2>
+          <p class="stack-intro">Hal-hal yang sedang saya gunakan dan perdalam dalam perjalanan belajar.</p>
+        </div>
+        <div class="stack-list">
+          <div class="stack-row"><span class="label mono">Front-end</span><span class="items">HTML · CSS · JavaScript</span></div>
+          <div class="stack-row"><span class="label mono">Workflow</span><span class="items">Git · GitHub · Responsive design</span></div>
+          <div class="stack-row"><span class="label mono">Mindset</span><span class="items">Curiosity · Consistency · Clean code</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-top mono"><span>04 / Contact</span><span>Terbuka untuk terhubung</span></div>
+        <h2>Let’s make<br>something <span>matter.</span></h2>
+        <div class="contact-links">
+          <a class="button" href="https://github.com/Kenntitt" target="_blank" rel="noreferrer">Lihat GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/Kenntitt/kennporto" target="_blank" rel="noreferrer">Repo portofolio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner wrap mono">
+      <span>© <span id="year"></span> Putu Wirasa / Kenn</span>
+      <a href="#home">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const canvas = document.querySelector('#particles');
+      const context = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pointer = { x: -1000, y: -1000 };
+      let particles = [];
+      let width = 0;
+      let height = 0;
+      let frame = 0;
+
+      function resize() {
+        const bounds = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = bounds.width;
+        height = bounds.height;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const count = Math.min(100, Math.floor(width * height / 10500));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.25 + .35,
+          vx: (Math.random() - .5) * .22,
+          vy: (Math.random() - .5) * .22,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        particles.forEach((particle, index) => {
+          if (!reducedMotion) {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+            if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+          }
+          const pulse = reducedMotion ? .48 : .27 + (Math.sin(frame * .018 + particle.phase) + 1) * .22;
+          const dx = pointer.x - particle.x;
+          const dy = pointer.y - particle.y;
+          const distance = Math.hypot(dx, dy);
+          const alpha = distance < 150 ? Math.min(.8, pulse + (150 - distance) / 300) : pulse;
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fillStyle = `rgba(238, 238, 233, ${alpha})`;
+          context.fill();
+          if (distance < 125 && index % 2 === 0) {
+            context.beginPath();
+            context.moveTo(particle.x, particle.y);
+            context.lineTo(pointer.x, pointer.y);
+            context.strokeStyle = `rgba(238, 238, 233, ${(125 - distance) / 950})`;
+            context.lineWidth = .55;
+            context.stroke();
+          }
+        });
+        frame += 1;
+        if (!reducedMotion) requestAnimationFrame(draw);
+      }
+
+      canvas.addEventListener('pointermove', event => {
+        const bounds = canvas.getBoundingClientRect();
+        pointer.x = event.clientX - bounds.left;
+        pointer.y = event.clientY - bounds.top;
+      });
+      canvas.addEventListener('pointerleave', () => { pointer.x = -1000; pointer.y = -1000; });
+      window.addEventListener('resize', resize, { passive: true });
+      document.querySelector('#year').textContent = new Date().getFullYear();
+      resize();
+      draw();
+    })();
+  </script>
+</body>
+</html>
